@@ -22,7 +22,7 @@ function getClient(): Anthropic {
     if (!apiKey) {
       throw new Error('EXPO_PUBLIC_ANTHROPIC_API_KEY is not set');
     }
-    client = new Anthropic({ apiKey });
+    client = new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
   }
   return client;
 }
