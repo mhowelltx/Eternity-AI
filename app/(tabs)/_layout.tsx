@@ -72,8 +72,8 @@ export default function TabLayout() {
       <Tabs.Screen
         name="fleet"
         options={{
-          title: 'Fleet',
-          tabBarIcon: ({ color }) => <TabBarIcon name="rocket" color={color} />,
+          title: 'Pre-Flight',
+          tabBarIcon: ({ color }) => <TabBarIcon name="check-square-o" color={color} />,
         }}
       />
       <Tabs.Screen
