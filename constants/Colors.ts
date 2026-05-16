@@ -32,4 +32,6 @@ export const EternityColors = {
   inputBackground: '#1a1a2e',
   inputBorder: '#2a2a4a',
   error: '#cf6679',
+  success: '#4caf50',
+  warning: '#ff9800',
 };

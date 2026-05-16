@@ -4,8 +4,10 @@
 import { useCallback, useEffect } from 'react';
 import { useEternityStore } from '../store/eternityStore';
 import { useSaveStore } from '../store/saveStore';
+import { usePreflightStore } from '../store/preflightStore';
 import { assembleContext } from '../lib/eternity/contextAssembler';
 import { sendMessage } from '../lib/eternity/chat';
+import { buildPreflightGameKB } from '../lib/preflight/contextBuilder';
 
 export function useEternity() {
   const {
@@ -21,6 +23,7 @@ export function useEternity() {
   } = useEternityStore();
 
   const { saveContext } = useSaveStore();
+  const { lastResult: preflightResult } = usePreflightStore();
 
   // Assemble context on mount
   useEffect(() => {
@@ -29,12 +32,13 @@ export function useEternity() {
 
   const refreshContext = useCallback(async () => {
     try {
-      const assembled = await assembleContext(saveContext);
+      const gameKB = buildPreflightGameKB(preflightResult, saveContext ?? null);
+      const assembled = await assembleContext(saveContext, gameKB);
       setContext(assembled);
     } catch {
       setContextError(true);
     }
-  }, [saveContext]);
+  }, [saveContext, preflightResult]);
 
   const sendUserMessage = useCallback(
     async (text: string) => {
